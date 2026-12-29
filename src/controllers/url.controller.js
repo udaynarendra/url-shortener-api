@@ -17,18 +17,11 @@ const newShortUrl={
     originalUrl:validateData.url,
     shortCode
 }
-if(user){
- user.url.push(newShortUrl);
- await user.save();
- newUrl=user;
-}
-else{
-    newUrl=await Url.create({
-        user:userId,
-        originalUrl:validateData.url,
-        shortCode
-    })
-}
+await Url.create({
+    user:userId,
+    shortCode,
+    originalUrl:validateData.url
+})
 
 return res.status(201).json(apiResponse(true,'Short Code created successfully',newUrl));
 });
