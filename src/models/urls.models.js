@@ -16,12 +16,8 @@ const urlSchema = new mongoose.Schema({
         ref: 'User',
         required: true
     },
-    url: [
-        {
-            originalUrl
-            , shortCode
-        }
-    ]
+    originalUrl,
+    shortCode
 }, { timestamps: true })
 const Url = mongoose.model('Url', urlSchema);
 export default Url;
