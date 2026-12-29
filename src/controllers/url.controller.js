@@ -25,7 +25,8 @@ if(user){
 else{
     newUrl=await Url.create({
         user:userId,
-        url:[newShortUrl]
+        originalUrl:validateData.url,
+        shortCode
     })
 }
 
@@ -49,7 +50,7 @@ return res.status(201).json(apiResponse(true,'Short Code created successfully',n
 
 const urlRedirect=asyncHandler(async(req,res)=>{
     const shortCode=req.params.shortCode;
-   const existingShortCode=user.url.find((code)=>code.shortCode===shortCode);
+   const existingShortCode=await Url.findOne({shortCode});
     if(!existingShortCode){
         throw new ApiError(400,'short code not found');
     }
