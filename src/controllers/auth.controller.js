@@ -31,7 +31,6 @@ const token=jwt.sign({email:validateData.email,id:existingEmail._id},process.env
 res.cookie("token", token, {
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
-  sameSite: "strict",
   maxAge: 24 * 60 * 60 * 1000, // 1 day
 });
 return res.status(200).json(apiResponse(true,'Login Successfully'));
