@@ -32,19 +32,29 @@ else{
 return res.status(201).json(apiResponse(true,'Short Code created successfully',newUrl));
 });
 
+// const urlRedirect=asyncHandler(async(req,res)=>{
+//     const userId=req.user.id;
+//     const shortCode=req.params.shortCode;
+//     const user=await Url.findOne({user:userId});
+//     if(!user){
+//         throw new ApiError(404,'user not found');
+//     }
+//     const existingShortCode=user.url.find((code)=>code.shortCode===shortCode);
+//     if(!existingShortCode){
+//         throw new ApiError(400,'short code not found');
+//     }
+//      res.redirect(existingShortCode.originalUrl);
+// });
+
+
 const urlRedirect=asyncHandler(async(req,res)=>{
-    const userId=req.user.id;
     const shortCode=req.params.shortCode;
-    const user=await Url.findOne({user:userId});
-    if(!user){
-        throw new ApiError(404,'user not found');
-    }
-    const existingShortCode=user.url.find((code)=>code.shortCode===shortCode);
+   const existingShortCode=user.url.find((code)=>code.shortCode===shortCode);
     if(!existingShortCode){
         throw new ApiError(400,'short code not found');
     }
      res.redirect(existingShortCode.originalUrl);
-});
+})
 
 const urlDetails=asyncHandler(async(req,res)=>{
     const userId=req.user.id;
