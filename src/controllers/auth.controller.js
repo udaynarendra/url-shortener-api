@@ -30,8 +30,9 @@ const login= asyncHandler(async(req,res)=>{
 const token=jwt.sign({email:validateData.email,id:existingEmail._id},process.env.JWT_SECRET);
 res.cookie("token", token, {
   httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
-  maxAge: 24 * 60 * 60 * 1000, // 1 day
+  secure: true,
+  sameSite: "none",
+  maxAge: 7 * 24 * 60 * 60 * 1000,
 });
 return res.status(200).json(apiResponse(true,'Login Successfully'));
 })
