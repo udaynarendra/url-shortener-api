@@ -16,6 +16,7 @@ const newShortUrl={
     originalUrl:validateData.url,
     shortCode
 }
+
 const newUrl=await Url.create({
     user:userId,
     shortCode,
