@@ -16,8 +16,10 @@ const urlSchema = new mongoose.Schema({
         ref: 'User',
         required: true
     },
-    originalUrl,
-    shortCode,
+    url:{
+        originalUrl,
+        shortCode
+    },
     clicks:{
         type:Number,
         default:0
