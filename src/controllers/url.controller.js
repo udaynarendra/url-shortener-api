@@ -10,18 +10,16 @@ import Url from '../models/urls.models.js';
 const createUrl=asyncHandler(async(req,res)=>{
 const validateData = await urlValidation.validateAsync(req.body);
 const userId=req.user.id;
+// const userId='6b3525b8794a6faa37afbdbd'
 const user = await Url.findOne({user:userId});
 const shortCode=nanoid(6);
-const newShortUrl={
-    originalUrl:validateData.url,
-    shortCode
-}
-
 const newUrl=await Url.create({
     user:userId,
-    shortCode,
-    originalUrl:validateData.url
-})
+   url:{
+originalUrl:validateData.url,
+shortCode
+   }
+});
 
 return res.status(201).json(apiResponse(true,'Short Code created successfully',newUrl));
 });
@@ -43,11 +41,11 @@ return res.status(201).json(apiResponse(true,'Short Code created successfully',n
 
 const urlRedirect=asyncHandler(async(req,res)=>{
     const shortCode=req.params.shortCode;
-   const existingShortCode=await Url.findOne({shortCode});
+   const existingShortCode=await Url.findOne({'url.shortCode':shortCode});
     if(!existingShortCode){
         throw new ApiError(400,'short code not found');
     }
-     res.redirect(existingShortCode.originalUrl);
+     res.redirect(existingShortCode.url.originalUrl);
 })
 
 const urlDetails=asyncHandler(async(req,res)=>{
