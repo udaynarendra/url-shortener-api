@@ -12,12 +12,11 @@ const validateData = await urlValidation.validateAsync(req.body);
 const userId=req.user.id;
 const user = await Url.findOne({user:userId});
 const shortCode=nanoid(6);
-let newUrl;
 const newShortUrl={
     originalUrl:validateData.url,
     shortCode
 }
-await Url.create({
+const newUrl=await Url.create({
     user:userId,
     shortCode,
     originalUrl:validateData.url
