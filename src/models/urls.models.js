@@ -17,7 +17,11 @@ const urlSchema = new mongoose.Schema({
         required: true
     },
     originalUrl,
-    shortCode
+    shortCode,
+    clicks:{
+        type:Number,
+        default:0
+    }
 }, { timestamps: true })
 const Url = mongoose.model('Url', urlSchema);
 export default Url;
