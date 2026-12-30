@@ -10,8 +10,6 @@ import Url from '../models/urls.models.js';
 const createUrl=asyncHandler(async(req,res)=>{
 const validateData = await urlValidation.validateAsync(req.body);
 const userId=req.user.id;
-// const userId='6b3525b8794a6faa37afbdbd'
-const user = await Url.findOne({user:userId});
 const shortCode=nanoid(6);
 const newUrl=await Url.create({
     user:userId,
